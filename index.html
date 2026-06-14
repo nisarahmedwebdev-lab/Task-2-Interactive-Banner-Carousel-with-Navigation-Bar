@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Navbar + Carousel</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: #222;
+            padding: 15px 30px;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .logo {
+            color: white;
+            font-size: 22px;
+            font-weight: bold;
+        }
+
+        .threelines {
+            display: none;
+            color: white;
+            font-size: 28px;
+            cursor: pointer;
+        }
+
+        nav ul {
+            display: flex;
+            list-style: none;
+            gap: 30px;
+        }
+
+        nav ul li a {
+            color: white;
+            text-decoration: none;
+            font-size: 16px;
+            transition: 0.3s;
+        }
+
+        nav ul li a:hover {
+            color: orange;
+        }
+
+        .carousel {
+            position: relative;
+            overflow: hidden;
+        }
+
+        .slides {
+            display: flex;
+            transition: transform 0.5s ease;
+
+        }
+
+        .slide {
+            min-width: 100%;
+            height: 800px;
+
+        }
+
+        .slide img {
+            width: 100%;
+            height: 100%;
+            display: block;
+
+        }
+
+        .prev,
+        .next {
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            border: none;
+            background: rgba(0, 0, 0, 0.5);
+            color: white;
+            padding: 12px;
+            cursor: pointer;
+            font-size: 20px;
+        }
+
+        .prev {
+            left: 15px;
+        }
+
+        .next {
+            right: 15px;
+        }
+
+        .dots {
+            text-align: center;
+            padding: 15px 0;
+        }
+
+        .dot {
+            width: 12px;
+            height: 12px;
+            background: gray;
+            border-radius: 50%;
+            display: inline-block;
+            margin: 0 5px;
+            cursor: pointer;
+        }
+
+        .dot.active {
+            background: black;
+        }
+
+        @media (max-width: 768px) {
+            .threelines {
+                display: block;
+            }
+
+            nav {
+                flex-wrap: wrap;
+            }
+
+            nav ul {
+                display: none;
+                flex-direction: column;
+                width: 100%;
+                margin-top: 15px;
+                gap: 0;
+            }
+
+            nav ul.active {
+                display: flex;
+            }
+
+            nav ul li {
+                text-align: center;
+            }
+
+            nav ul li a {
+                display: block;
+                padding: 12px;
+            }
+
+            nav ul li a:hover {
+                background: orange;
+                color: white;
+            }
+
+            .slide {
+                height: 250px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <nav>
+        <div class="logo">Nisar.Dev</div>
+
+        <div class="threelines">☰</div>
+
+        <ul>
+            <li><a href="#">Home</a></li>
+            <li><a href="#">Gallery</a></li>
+            <li><a href="#">Contact</a></li>
+        </ul>
+    </nav>
+
+    <div class="carousel">
+        <div class="slides">
+            <div class="slide">
+                <img src="https://m.media-amazon.com/images/I/61wnVgKr63L.jpg" alt="">
+            </div>
+
+            <div class="slide">
+                <img src="https://shoppingsmart.in/cdn/shop/files/4_ee516ab0-fed1-4b7e-a050-ad09cc3e2d1d.jpg?v=1706026639"
+                    alt="">
+            </div>
+
+            <div class="slide">
+                <img src="https://kraftnixindia.in/wp-content/uploads/2023/05/temperature-bottle-blue-1-scaled.jpg"
+                    alt="">
+            </div>
+        </div>
+
+        <button class="prev">❮</button>
+        <button class="next">❯</button>
+    </div>
+
+    <div class="dots">
+        <span class="dot active"></span>
+        <span class="dot"></span>
+        <span class="dot"></span>
+    </div>
+
+    <script>
+        const menuBtn = document.querySelector(".threelines");
+        const menu = document.querySelector("nav ul");
+
+        menuBtn.addEventListener("click", () => {
+            menu.classList.toggle("active");
+        });
+
+        let index = 0;
+
+        const slides = document.querySelector(".slides");
+        const totalSlides = document.querySelectorAll(".slide").length;
+        const dots = document.querySelectorAll(".dot");
+
+        function showSlide(i) {
+            if (i >= totalSlides) {
+                index = 0;
+            } else if (i < 0) {
+                index = totalSlides - 1;
+            } else {
+                index = i;
+            }
+
+            slides.style.transform = `translateX(-${index * 100}%)`;
+
+            dots.forEach(dot => dot.classList.remove("active"));
+            dots[index].classList.add("active");
+        }
+
+        document.querySelector(".next").addEventListener("click", () => {
+            showSlide(index + 1);
+        });
+
+        document.querySelector(".prev").addEventListener("click", () => {
+            showSlide(index - 1);
+        });
+
+        dots.forEach((dot, i) => {
+            dot.addEventListener("click", () => {
+                showSlide(i);
+            });
+        });
+
+        setInterval(() => {
+            showSlide(index + 1);
+        }, 3000);
+    </script>
+</body>
+
+</html>
